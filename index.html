@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Message for Nurul Azmi</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root { --primary: #ff4d6d; --secondary: #ff85a1; --bg: #0a0a0a; }
+        body { background-color: var(--bg); color: #fff; font-family: 'Courier New', Courier, monospace; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; overflow: hidden; }
+        .terminal { width: 90%; max-width: 600px; padding: 30px; border: 2px solid var(--primary); background: rgba(20, 10, 10, 0.95); box-shadow: 0 0 40px rgba(255, 77, 109, 0.3); position: relative; z-index: 2; border-radius: 20px; text-align: center; }
+        #content { max-height: 65vh; overflow-y: auto; padding-right: 10px; text-align: left; display: none; } /* Default hidden */
+        #content::-webkit-scrollbar { width: 5px; }
+        #content::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+        input { background: transparent; border: none; border-bottom: 2px solid var(--primary); color: white; font-family: inherit; font-size: 1.2rem; outline: none; width: 100%; margin-top: 20px; padding: 10px; text-align: center; }
+        #spotify-container { position: fixed; bottom: 20px; right: 20px; width: 300px; height: 80px; opacity: 0; transition: opacity 1.5s ease; z-index: 10; }
+        .show-spotify { opacity: 1 !important; }
+        h1 { color: var(--primary); font-size: 1.6rem; text-shadow: 0 0 10px rgba(255, 77, 109, 0.5); }
+        .age-text { font-size: 45px; color: #fff; text-align: center; margin: 15px 0; font-weight: bold; text-shadow: 0 0 15px var(--primary); }
+        .heart { position: fixed; font-size: 25px; z-index: 1; animation: floatUp 5s linear forwards; }
+        @keyframes floatUp { 0% { transform: translateY(100vh) rotate(0deg); opacity: 1; } 100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; } }
+    </style>
+</head>
+<body>
+
+<div class="terminal">
+    <div id="init-screen">
+        <p style="color: var(--secondary)">> SYSTEM: LOVE_ENCRYPTION_v2.0</p>
+        <p>> INPUT ACCESS KEY (DDMMYY):</p>
+        <input type="password" id="passkey" placeholder="TglBulanTahun" autofocus>
+    </div>
+
+    <div id="content">
+        <h1 id="title"></h1>
+        <div id="age-display"></div>
+        <p id="body-text" style="white-space: pre-wrap; line-height: 1.6;"></p>
+        <p style="color: #666; margin-top: 30px; font-size: 0.7rem;">[SYSTEM: MUSIC_STREAMING_STARTED]</p>
+    </div>
+</div>
+
+<div id="spotify-container">
+    <iframe id="spotify-player" src="" width="100%" height="80" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+</div>
+
+<script>
+    const CONFIG = {
+        nama: "Nurul Azmi", 
+        spotifyID: "4k98v6n6u8W9h9979Mv4G", 
+        pesan: "Satu tahun lagi sudah terlewati, dan hari ini dunia merayakan lahirnya orang sehebat kamu.\n\nSelamat hari lahir yang ke-17. Angka ini bukan cuma sekadar penanda usia, tapi gerbang buat mimpi-mimpi besar yang sudah nunggu kamu di depan sana. Makasih ya, sudah bertahan dan tumbuh jadi versi terbaik diri kamu sampai detik ini.\n\nApi selalu berdoa seperti kemarin... berdoa yang terbaik untuk amoyy tentunya...sekarang sudah besar yeahh, tidaa kerasa, tapi api selalu lihat amoyy sebagai \"adekk\" lusyuu walaupun mungkin dunia terlalu berat untuk amoyy, api yakin jalan yang amoy pilih ini jalan yang terbaik untuk diri amoy dan masa depan amoy, seperti yang api bilang api \"selalu semangat untuk kedepan nya setelah ini\" karena tidaa ada guna nya kalau kita terus sedih...api berharap amoy selalu termotivasi setiap hari, dan api sudah yakin akan hal itu karena api tau amoy cewe hebat, tidaa perlu meratapi akan hal yang tidaa bisa amoy kontrol yeah. api selalu termotivasi akan janji 15 tahun itu, mungkin lebih cepat karena kita tahu dunia sudah secepat itu hehee, selagi jalan nya realistis dan optimis api yakin takdir bisa mempertemukan kita kembali, tapi amoyy tida usah terlalu memikirkan hal itu, tetap berada di jalan amoy, api di sini support amoy dan insyallah jika emang sudah takdir... tujuan nya pasti amoy, Aamiin.\n\nEnjoy your special day, Adek. ✨💖"
+    };
+
+    const passInput = document.getElementById('passkey');
+    passInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            const today = new Date();
+            const dd = String(today.getDate()).padStart(2, '0');
+            const mm = String(today.getMonth() + 1).padStart(2, '0');
+            const yy = String(today.getFullYear()).slice(-2);
+            if (passInput.value === (dd + mm + yy)) {
+                unlockAccess();
+            } else {
+                alert("Kuncinya salah adek 😜");
+                passInput.value = "";
+            }
+        }
+    });
+
+    function unlockAccess() {
+        document.getElementById('init-screen').style.display = "none";
+        const content = document.getElementById('content');
+        content.style.display = "block"; // Paksa muncul
+        
+        const player = document.getElementById('spotify-player');
+        player.src = `https://open.spotify.com/embed/track/$${CONFIG.spotifyID}?utm_source=generator&autoplay=1`;
+        document.getElementById('spotify-container').classList.add('show-spotify');
+
+        document.getElementById('age-display').innerHTML = `<div class="age-text">🎉 17 TH !!! 🎉</div><p style="text-align:center; color: var(--secondary);">Finally seventeen 😆</p>`;
+        
+        triggerConfetti();
+        typeEffect();
+        startFloatingElements();
+    }
+
+    function triggerConfetti() {
+        confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 }, colors: ['#ff4d6d', '#ffffff'] });
+    }
+
+    function startFloatingElements() {
+        setInterval(() => {
+            const el = document.createElement("div");
+            el.innerHTML = ["💖", "🧸", "🎂", "✨"][Math.floor(Math.random() * 4)];
+            el.className = "heart";
+            el.style.left = Math.random() * 100 + "vw";
+            el.style.bottom = "0";
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 5000);
+        }, 600);
+    }
+
+    function typeEffect() {
+        let i = 0, j = 0;
+        const titleText = `HAPPY BIRTHDAY, ${CONFIG.nama}!`;
+        function writeTitle() {
+            if (i < titleText.length) {
+                document.getElementById('title').innerHTML += titleText.charAt(i++);
+                setTimeout(writeTitle, 100);
+            } else {
+                writeBody();
+            }
+        }
+        function writeBody() {
+            if (j < CONFIG.pesan.length) {
+                const char = CONFIG.pesan.charAt(j++);
+                document.getElementById('body-text').innerHTML += char === "\n" ? "<br>" : char;
+                document.getElementById('content').scrollTop = document.getElementById('content').scrollHeight;
+                setTimeout(writeBody, 40);
+            }
+        }
+        writeTitle();
+    }
+</script>
+</body>
+</html>
